@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VICE AUTOMOTRIZ - Repuestos Automotrices Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/jpeg" href="img/logouto.jpg">
+</head>
+
+<body>
+    <!-- BARRA DE BÚSQUEDA LATERAL -->
+    <button class="search-toggle" onclick="toggleSearch()">🔍</button>
+<div class="search-sidebar" id="searchSidebar">
+    <div class="search-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h3 style="margin: 0;">Búsqueda Inteligente</h3>
+        <button class="modal-close" onclick="toggleSearch()" style="position: static; margin: 0;">✕</button>
+    </div>
+    
+    <div class="search-input-wrapper">
+        <input type="text" class="search-input" placeholder="Buscar repuestos..." id="searchInput" oninput="searchProducts()">
+        <span class="search-icon">🔍</span>
+    </div>
+    
+    <div class="quick-filters">
+        <h4>Filtros Rápidos</h4>
+        <span class="filter-tag" onclick="filterByCategory('motor')">Motor</span>
+        <span class="filter-tag" onclick="filterByCategory('suspension')">Suspensión</span>
+        <span class="filter-tag" onclick="filterByCategory('transmision')">Transmisión</span>
+        <span class="filter-tag" onclick="filterByCategory('frenos')">Frenos</span>
+        <span class="filter-tag" onclick="filterByCategory('electrico')">Eléctrico</span>
+        <span class="filter-tag" onclick="filterByCategory('climatizacion')">Climatización</span>
+    </div>
+    <div id="searchResults" style="margin-top: 30px;"></div>
+</div>
+    <!-- CARRITO Y FAVORITOS FLOTANTES -->
+    <div class="cart-fav-buttons">
+        <button class="icon-btn" onclick="toggleCart()" title="Ver Carrito">
+            🛒
+            <span class="badge" id="cartCount">0</span>
+        </button>
+        <button class="icon-btn" onclick="toggleFavorites()" title="Ver Favoritos">
+            ❤️
+            <span class="badge" id="favCount">0</span>
+        </button>
+    </div>
+
+    <!-- WHATSAPP FLOTANTE -->
+    <!-- CAMBIA EL NÚMERO 51 POR TU NÚMERO -->
+    <a href="https://wa.me/51912004600?text=Hola,%20estoy%20interesado%20en%20sus%20repuestos%20automotrices"
+        class="whatsapp-float" target="_blank" title="Contáctanos por WhatsApp">
+        <img src="img/yupi-wasa.png" alt="WhatsApp" class="whatsapp-icon">
+    </a>
+
+    <!-- CARRITO LATERAL -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Mi Carrito 🛒</h3>
+            <button class="modal-close" onclick="toggleCart()">✕</button>
+        </div>
+        <div id="cartItems">
+            <p style="text-align: center; color: #808080; padding: 50px 20px;">
+                Tu carrito está vacío<br>
+                <span style="font-size: 60px;">🛒</span>
+            </p>
+        </div>
+        <div class="cart-total">
+            <p style="text-align: center; color: #a0a0a0;">Total:</p>
+            <div class="cart-total-price" id="cartTotal">S/ 0.00</div>
+            <button class="checkout-btn" onclick="checkout()">Proceder al Pago 💳</button>
+        </div>
+    </div>
+
+    <!-- FAVORITOS LATERAL -->
+    <div class="cart-sidebar" id="favoritesSidebar">
+        <div class="cart-header">
+            <h3>Mis Favoritos ❤️</h3>
+            <button class="modal-close" onclick="toggleFavorites()">✕</button>
+        </div>
+        <div id="favoritesItems">
+            <p style="text-align: center; color: #808080; padding: 50px 20px;">
+                No tienes favoritos aún<br>
+                <span style="font-size: 60px;">💔</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <nav>
+            <div class="logo">VICE <span>AUTO PARTS</span></div>
+            <ul class="nav-links">
+                <li><a onclick="scrollToSection('hero')">Inicio</a></li>
+                <li><a onclick="openProducts()">Productos</a></li>
+                <li><a onclick="scrollToSection('services')">Servicios</a></li>
+                <li><a onclick="scrollToSection('footer')">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero-content" id="hero">
+            <p class="subtitle">REPUESTOS AUTOMOTRICES</p>
+            <h1>
+                VICE <br>
+                <span class="gradient-text">auto motor</span>
+            </h1>
+            <p class="tagline">Intelligence</p>
+            <p style="font-size: 20px; color: #c0c0c0; max-width: 700px; margin: 0 auto 30px;">
+                La inteligencia en repuestos automotrices. Calidad premium, tecnología avanzada y servicio excepcional
+                para tu vehículo.
+            </p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="openProducts()">Explorar Catálogo 🚗</button>
+                <a href="https://wa.me/51912004600" class="btn btn-secondary" target="_blank">Contáctanos 📞</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICIOS -->
+    <div class="services" id="services">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <div class="services-description">
+            MÁS DE 15 AÑOS DE EXPERIENCIA GARANTÍA profesional 
+            En cada repuesto Respaldamos cada pieza con años de experiencia 
+            en el sector automotriz. Ofrecemos garantía certificada en todos 
+            nuestros repuestos, porque la seguridad y confianza de tu vehículo 
+            es nuestra máxima prioridad. Trabajamos solo con proveedores de confianza 
+            y marcas líderes en la industria.  
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔧</div>
+                <h3>Calidad Garantizada</h3>
+                <p>Trabajamos con las mejores marcas del mercado automotriz, garantizando repuestos originales y de alta
+                    calidad para tu vehículo.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Entrega Rápida</h3>
+                <p>Sistema de logística inteligente que garantiza entregas en tiempo récord. Tu vehículo no puede
+                    esperar.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <h3>Asesoría Experta</h3>
+                <p>Nuestro equipo de especialistas te brinda asesoría personalizada para encontrar lo que necesitas.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Garantía Total</h3>
+                <p>Todos nuestros productos cuentan con garantía completa. Tu satisfacción es nuestra prioridad.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Stock Inteligente</h3>
+                <p>Sistema de inventario avanzado que mantiene disponibilidad constante de productos.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Mejores Precios</h3>
+                <p>Precios competitivos sin sacrificar calidad. Mantenimiento accesible para todos.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CATEGORÍAS -->
+    <div class="categories" id="categories">
+        <h2 class="section-title">Nuestras Categorías</h2>
+        <div class="categories-grid">
+            <div class="category-card" onclick="openCategory('motor')">
+                <div class="category-icon">🔩</div>
+                <h3>Motor y encendido</h3>
+                <p>Válvulas y componentes esenciales</p>
+            </div>
+            <div class="category-card" onclick="openCategory('suspension')">
+                <div class="category-icon">🛞</div>
+                <h3>Suspensión,direccion y frenos</h3>
+                <p>Confort y seguridad</p>
+            </div>
+            <div class="category-card" onclick="openCategory('transmision')">
+                <div class="category-icon">⚙️</div>
+                <h3>Embrague y Transmisión</h3>
+                <p>Potencia controlada</p>
+            </div>
+            <div class="category-card" onclick="openCategory('electrico')">
+                <div class="category-icon">🔋</div>
+                <h3>Sellos, empaquetaduras y retenes</h3>
+                <p>Energía confiable</p>
+            </div>
+            <div class="category-card" onclick="openCategory('climatizacion')">
+                <div class="category-icon">❄️</div>
+                <h3>Climatización y filtros</h3>
+                <p>Comodidad total</p>
+            </div>
+            <div class="category-card" onclick="openCategory('frenos')">
+                <div class="category-icon">🛡️</div>
+                <h3>Distribución, lubricación y combustible</h3>
+                <p>Seguridad primero</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE PRODUCTOS -->
+    <div class="product-modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Productos</h2>
+                <button class="modal-close" onclick="closeProducts()">✕</button>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Los productos se cargan dinámicamente con JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Agregar esto justo antes del footer -->
+<div class="direccion-mapa" id="direccion">
+    <div class="contenedor-direccion">
+        <div class="info-direccion">
+            <h2>📍 Visítanos en Nuestra Sucursal</h2>
+            <p><strong>VICE AUTO PARTS</strong></p>
+            <p>Av. Principal 1234<br>
+            Col. Industrial Automotriz<br>
+            Ciudad, Estado, C.P. 12345</p>
+            <p>📞 Teléfono: (55) 1234-5678</p>
+            <p>✉️ Email: contacto@viceautoparts.com</p>
+            <p>🕒 Horario:<br>
+            Lunes a Viernes: 9:00 - 19:00<br>
+            Sábados: 9:00 - 14:00</p>
+        </div>
+        
+        <div class="mapa-container">
+            <!-- Reemplaza el src con tu ubicación real de Google Maps -->
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.88886880608!2d-99.1739895845334!3d19.427020746122395!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1ff35f5bd1563%3A0x6c366f0e2de02ff7!2sEl%20%C3%81ngel%20de%20la%20Independencia!5e0!3m2!1ses!2smx!4v1629991323127!5m2!1ses!2smx"
+                width="100%"
+                height="400"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+</div>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                VICE <span class="gradient-text">AUTO MOTOR</span>
+            </div>
+            <p style="color: #808080; margin-bottom: 20px;">VICE - Intelligence en Repuestos Automotrices</p>
+
+            <div class="footer-links">
+                <a onclick="scrollToSection('hero')">Inicio</a>
+                <a onclick="openProducts()">Productos</a>
+                <a onclick="scrollToSection('services')">Servicios</a>
+                <a href="https://wa.me/51912004600" target="_blank">Contacto</a>
+                <a href="#">Términos</a>
+                <a href="#">Privacidad</a>
+            </div>
+
+          <div class="social-icons">
+            <a href="https://www.facebook.com/profile.php?id=61583064617849" target="_blank" title="Facebook">📘</a>
+            <a href="https://instagram.com/TU_USUARIO" target="_blank" title="Instagram">📷</a>
+            <a href="https://www.facebook.com/profile.php?id=61583064617849" target="_blank" title="Twitter">🐦</a>
+            </div>
+
+            <p style="color: #606060; margin-top: 30px; font-size: 14px;">
+                © 2024 Vice Auto Motor. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <script src="product.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
